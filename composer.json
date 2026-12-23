@@ -1,0 +1,40 @@
+{
+    "name": "nextera-matt/ooh-alerting",
+    "description": "Decides which support tickets should page an on-call engineer out of hours.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.3",
+        "ext-mbstring": "*",
+        "ext-pdo_sqlite": "*"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "MattHodges\\OohAlerting\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MattHodges\\OohAlerting\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "demo": "@php run-demo.php",
+        "test": "phpunit",
+        "analyse": "phpstan analyse",
+        "check": [
+            "@analyse",
+            "@test"
+        ]
+    }
+}
